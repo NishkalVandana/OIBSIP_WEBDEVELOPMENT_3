@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .converter {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      width: 300px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #4a90e2;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #357ab8;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="converter">
+    <h2>Temperature Converter</h2>
+    <input type="text" id="tempInput" placeholder="Enter temperature">
+    <select id="unitSelect">
+      <option value="celsius">Celsius (°C)</option>
+      <option value="fahrenheit">Fahrenheit (°F)</option>
+      <option value="kelvin">Kelvin (K)</option>
+    </select>
+    <button onclick="convertTemp()">Convert</button>
+    <p class="error" id="errorMsg"></p>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function convertTemp() {
+      const input = document.getElementById("tempInput").value.trim();
+      const unit = document.getElementById("unitSelect").value;
+      const resultDiv = document.getElementById("result");
+      const errorMsg = document.getElementById("errorMsg");
+
+      // Clear previous results
+      resultDiv.textContent = "";
+      errorMsg.textContent = "";
+
+      // Validate input
+      if (input === "" || isNaN(input)) {
+        errorMsg.textContent = "⚠️ Please enter a valid number!";
+        return;
+      }
+
+      const temp = parseFloat(input);
+      let result = "";
+
+      if (unit === "celsius") {
+        result = `
+          ${temp}°C = ${(temp * 9/5 + 32).toFixed(2)}°F<br>
+          ${temp}°C = ${(temp + 273.15).toFixed(2)} K
+        `;
+      } else if (unit === "fahrenheit") {
+        result = `
+          ${temp}°F = ${((temp - 32) * 5/9).toFixed(2)}°C<br>
+          ${temp}°F = ${(((temp - 32) * 5/9) + 273.15).toFixed(2)} K
+        `;
+      } else if (unit === "kelvin") {
+        result = `
+          ${temp} K = ${(temp - 273.15).toFixed(2)}°C<br>
+          ${temp} K = ${((temp - 273.15) * 9/5 + 32).toFixed(2)}°F
+        `;
+      }
+
+      resultDiv.innerHTML = result;
+    }
+  </script>
+</body>
+</html>
